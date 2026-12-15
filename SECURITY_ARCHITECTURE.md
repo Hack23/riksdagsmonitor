@@ -365,7 +365,7 @@ Following Hack23 AB ISMS information classification policy:
 
 **Security Headers (Target Configuration - AWS CloudFront Response Headers Policy):**
 ```
-Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://raw.githubusercontent.com https://cloudflareinsights.com
 X-Content-Type-Options: nosniff
 X-Frame-Options: DENY
 X-XSS-Protection: 1; mode=block
@@ -374,7 +374,7 @@ Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: geolocation=(), microphone=(), camera=()
 ```
 
-**Note:** CSP `style-src` includes `'unsafe-inline'` for Chart.js/D3.js inline styles; `script-src` uses `'self'` plus per-script `sha256` hashes for the small bootstrap snippets (no `'unsafe-inline'` for scripts). The `connect-src` directive includes `https://raw.githubusercontent.com` to allow fetching CIA CSV data from the cia repository. Security headers are configured via AWS CloudFront Response Headers Policy for the primary deployment. GitHub Pages disaster recovery inherits default GitHub Pages security headers. Chart.js, D3.js, chartjs-plugin-annotation **and Mermaid** are hosted locally on CloudFront (`js/lib/`) rather than via external CDN, eliminating external script dependencies (CI-enforced by [`tests/no-external-cdn.test.ts`](tests/no-external-cdn.test.ts)).
+**Note:** CSP `style-src` includes `'unsafe-inline'` for Chart.js/D3.js inline styles; the CloudFront policy shown above documents the exact `script-src` and `connect-src` hosts needed for Cloudflare Web Analytics. The CloudFront response-header policy is legacy guidance; current site delivery uses GitHub Pages, whose static-page meta CSP permits HTTPS script and connection sources. Chart.js, D3.js, chartjs-plugin-annotation **and Mermaid** are hosted locally; Cloudflare Web Analytics is the sole intended third-party script and uses the site-specific beacon token. If the Pages CSP is tightened, replace the broad HTTPS source with the exact beacon and collector hosts.
 
 **Control Mapping:**
 - ISO 27001: A.13.1 Network Security Management
@@ -2387,7 +2387,7 @@ The primary residual risks are LLM02 (output handling) mitigated by human review
 |-------------|-------------|--------------------------------|
 | **GV.OC-01** | The organizational mission is understood and informs cybersecurity risk management | Mission: "Provide free, transparent access to Swedish parliamentary data for democratic accountability." Security enables availability of this civic service. Documented in README.md and SECURITY_ARCHITECTURE.md | 
 | **GV.OC-02** | Internal and external stakeholders are understood and their needs considered | Stakeholders: Swedish public (users), researchers, journalists, Hack23 AB (operator). External: GitHub, AWS, Anthropic (providers), Riksdag (data source). Mapped in THREAT_MODEL.md |
-| **GV.OC-03** | Legal, regulatory, and contractual cybersecurity obligations are understood and managed | GDPR (no PII), CRA (documented in CRA-ASSESSMENT.md), NIS2 (voluntary alignment), Swedish law compliance. Legal review annually |
+| **GV.OC-03** | Legal, regulatory, and contractual cybersecurity obligations are understood and managed | GDPR (public-official data and Cloudflare analytics processing terms), CRA (documented in CRA-ASSESSMENT.md), NIS2 (voluntary alignment), Swedish law compliance. Legal review annually |
 | **GV.OC-04** | Critical objectives, capabilities, and services that stakeholders depend on are understood and communicated | Critical service: 24/7 web availability of political transparency data. Documented in BCPPlan.md BIA section. RTO/RPO defined |
 | **GV.OC-05** | Outcomes, capabilities, and services that the organization depends on are understood and communicated | Dependencies: GitHub (source control, CI/CD, Pages, Copilot engine), AWS (CDN, S3), Riksdag API (data), Anthropic (Claude Sonnet 4.6 model). Documented in ARCHITECTURE.md and BCPPlan.md |
 
@@ -2893,18 +2893,18 @@ This section documents key security architecture decisions, the options consider
 
 ---
 
-### ADL-006: Zero PII Architecture
+### ADL-006: Privacy-Preserving Analytics and No-Account Model
 
 | Field | Value |
 |-------|-------|
-| **Decision Date** | 2023-01-01 (founding) |
+| **Decision Date** | 2023-01-01 (revised 2026-12-15) |
 | **Status** | Active |
-| **Decision** | Architect Riksdagsmonitor to collect zero Personally Identifiable Information from users: no cookies, no analytics, no user accounts |
-| **Options Considered** | Option A: Zero PII (chosen); Option B: Cookie-based analytics (Google Analytics); Option C: Anonymous analytics (Plausible); Option D: Full user accounts |
-| **Rationale** | Processing PII creates GDPR obligations, privacy risk, and potential breach liability. A civic transparency platform should model privacy by design. Public political data requires zero PII to fulfill its mission. Zero PII architecture eliminates entire GDPR compliance burden and aligns with CRA Article 13 data minimization. |
-| **Security Impact** | POSITIVE: Eliminates GDPR data breach risk, no PII exposure possible, reduces legal liability, simplifies DPA. Aligns with ISO 27001:2022 A.5.34. |
-| **Tradeoffs** | No user personalization, no understanding of actual usage patterns, no A/B testing capability. |
-| **Review Trigger** | If user accounts become necessary for API access tier |
+| **Decision** | Do not use user accounts or application analytics cookies. Use Cloudflare Web Analytics for site performance and aggregate page-use measurement. |
+| **Options Considered** | Option A: No analytics; Option B: Cookie-based analytics; Option C: Cloudflare Web Analytics (chosen); Option D: Full user accounts |
+| **Rationale** | Cloudflare describes Web Analytics as collecting minimal timing metrics and not tracking end users across customer properties. The site uses the provider beacon without passing account or form data; the integration and its data flow remain subject to privacy review and disclosure obligations. |
+| **Security Impact** | TRADEOFF: Adds a third-party script and analytics-data trust boundary. Mitigations include HTTPS, a narrowly scoped CSP source for the script and collector, a site-specific token, and no application-supplied identity or form data. |
+| **Tradeoffs** | Enables site performance and aggregate usage measurement while accepting provider and script-supply-chain risk. |
+| **Review Trigger** | If Cloudflare changes collection, processing terms, script endpoints, or the site begins collecting user identifiers. |
 
 ---
 

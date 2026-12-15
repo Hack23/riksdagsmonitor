@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { enhanceStaticPageHead } from '../static-pages-seo-head.js';
+import { ensureCloudflareWebAnalytics } from '../render-lib/cloudflare-web-analytics.js';
 import { ROOT_DIR } from './constants.js';
 import { walkHtmlFiles, pathPrefix } from './paths.js';
 import { targets, modernTargets } from './targets.js';
@@ -127,6 +128,7 @@ function runModernChromePass(): number {
       after = after.replace(/<nav\s+class="site-header-nav"[\s\S]*?<\/nav>/gi, '');
       after = after.replace(/<nav\s+class="language-switcher site-language-switcher"[\s\S]*?<\/nav>/gi, '');
     }
+    after = ensureCloudflareWebAnalytics(after);
     if (after !== before) {
       fs.writeFileSync(absolute, after, 'utf8');
       modernChanged++;

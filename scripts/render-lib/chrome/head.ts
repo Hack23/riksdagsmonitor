@@ -16,6 +16,7 @@ import { LANGUAGE_META, escapeHtml } from '../../sitemap-html/index.js';
 import type { Language } from '../../types/language.js';
 import { titleWindowForLanguage } from '../aggregator/seo/serp-budgets.js';
 import { BASE_URL, LANGUAGES } from '../constants.js';
+import { ensureCloudflareWebAnalytics } from '../cloudflare-web-analytics.js';
 import type { ChromeOptions } from './types.js';
 import { depth, renderHreflangBlock } from './helpers.js';
 
@@ -196,7 +197,7 @@ export function renderChromeHead(opts: ChromeOptions): string {
 `
     : '';
 
-  return `<!DOCTYPE html>
+  return ensureCloudflareWebAnalytics(`<!DOCTYPE html>
 <html lang="${meta.hreflang}" dir="${meta.dir}">
 <head>
     <meta charset="UTF-8">
@@ -263,5 +264,5 @@ ${opts.extraHead ?? ''}
          article pages so the toggle button stays in sync. -->
     <script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 ${opts.extraStyle ? `    <style>${opts.extraStyle}</style>` : ''}
-</head>`;
+</head>`);
 }
