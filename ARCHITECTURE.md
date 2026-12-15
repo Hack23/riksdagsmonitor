@@ -1901,8 +1901,8 @@ git push origin main
 - Personalized content recommendations
 
 **Analytics:**
-- Privacy-respecting analytics (Plausible or Matomo)
-- User behavior tracking (no PII)
+- Cloudflare Web Analytics for privacy-focused performance and aggregate page-use measurement
+- No user accounts or application analytics cookies
 - Dashboard usage metrics
 
 **Advanced Features:**

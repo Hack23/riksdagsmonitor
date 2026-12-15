@@ -1,12 +1,10 @@
 /**
  * @file no-external-cdn.test.ts
- * @description CI guard ensuring no runtime JavaScript or rendered HTML
- *              article loads code from an external CDN. Riksdagsmonitor
- *              serves all JavaScript from its own S3/CloudFront origin
- *              (`riksdagsmonitor.com`) — third-party script-src is forbidden
- *              by `SECURITY_ARCHITECTURE.md` and `THREAT_MODEL.md` and
- *              prevents the platform from inheriting CDN compromise risk
- *              (CIS Controls v8.1 §16.11, ISO 27001:2022 A.8.28).
+ * @description CI guard ensuring runtime JavaScript and rendered HTML
+ *              articles do not depend on unapproved external CDNs.
+ *              Application JavaScript is served from the first-party
+ *              site origin; Cloudflare Web Analytics is the only approved
+ *              external beacon.
  *
  *              The guard scans:
  *                - `js/` runtime JavaScript (`.js`, `.mjs`, `.cjs`)
@@ -116,8 +114,8 @@ describe('no external CDN in runtime JavaScript', () => {
         .map((h) => `  - ${h.file} → ${h.host}\n      ${h.line}`)
         .join('\n');
       throw new Error(
-        `External CDN reference found in runtime JS — Riksdagsmonitor must serve all\n` +
-          `JavaScript from its own S3/CloudFront origin. Vendor the dependency under\n` +
+        `Unapproved external CDN reference found in runtime JS — Riksdagsmonitor must serve\n` +
+          `application JavaScript from the first-party site origin. Vendor the dependency under\n` +
           `js/lib/<name>/ via a copy-vendor-* script and import it relatively.\n${summary}`,
       );
     }
@@ -149,9 +147,9 @@ describe('no external CDN in rendered news articles', () => {
         .map((h) => `  - ${h.file} → ${h.host}\n      ${h.line}`)
         .join('\n');
       throw new Error(
-        `External CDN reference found in a rendered article. The article renderer\n` +
-          `(scripts/render-lib/chrome.ts) must only emit script/href URLs that resolve\n` +
-          `against the same S3/CloudFront origin.\n${summary}`,
+        `Unapproved external CDN reference found in a rendered article. The article renderer\n` +
+          `(scripts/render-lib/chrome.ts) may emit only first-party application assets and the\n` +
+          `approved Cloudflare Web Analytics beacon.\n${summary}`,
       );
     }
     expect(hits).toEqual([]);
