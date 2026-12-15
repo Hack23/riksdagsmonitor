@@ -9,7 +9,7 @@
 
 <p align="center">
   <strong>From public Swedish parliamentary evidence to auditable, multilingual political-intelligence articles</strong><br>
-  <em>Agentic workflows · 23-artifact analysis contract · deterministic Markdown aggregation · sanitized HTML rendering · S3/CloudFront deployment</em>
+  <em>Agentic workflows · 23-artifact analysis contract · deterministic Markdown aggregation · sanitized HTML rendering · GitHub Pages DR publication</em>
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@
 - [🌐 How `article.md` Becomes HTML](#-how-articlemd-becomes-html)
 - [🎨 UI/UX, Mermaid, D3 and Chart.js Support](#-uiux-mermaid-d3-and-chartjs-support)
 - [🌍 Language Switchers and Translation Model](#-language-switchers-and-translation-model)
-- [🚀 Build and S3 Deployment](#-build-and-s3-deployment)
+- [🚀 Build and Deployment](#-build-and-deployment)
 - [🛡️ Security, Privacy and ISMS Controls](#-security-privacy-and-isms-controls)
 - [✅ Operational Checklist](#-operational-checklist)
 - [🚀 Future Improvements Roadmap](#-future-improvements-roadmap)
@@ -57,11 +57,11 @@ Riksdagsmonitor articles are **not hand-written HTML pages**. They are determini
 5. The **single blocking gate** in [`.github/prompts/05-analysis-gate.md`](.github/prompts/05-analysis-gate.md) must pass before any article is generated.
 6. [`scripts/aggregate-analysis.ts`](scripts/aggregate-analysis.ts) turns the analysis folder into one canonical `article.md`.
 7. [`scripts/render-articles.ts`](scripts/render-articles.ts) sanitizes Markdown and wraps it in shared article chrome to create `news/$DATE-$SUBFOLDER-$LANG.html`.
-8. Vite builds the static site and [`.github/workflows/deploy-s3.yml`](.github/workflows/deploy-s3.yml) publishes `dist/` to S3 + CloudFront.
+8. Vite builds the static site; GitHub Pages is retained as the disaster-recovery publication path.
 
 The result is a transparent political-intelligence article where every claim remains traceable to source artifacts, every source artifact remains traceable to public evidence, and the HTML page carries machine-readable provenance through JSON-LD `NewsArticle.isBasedOn`.
 
-**Current publication principle:** the AI writes analysis artifacts, not final HTML. Scripts own aggregation, sanitization, chrome, SEO, language alternates, source footers and deployment behavior. This separation is what makes the system auditable.
+**Current publication principle:** the AI writes analysis artifacts, not final HTML. Scripts own aggregation, sanitization, chrome, SEO, language alternates and source footers. The S3 deployment workflow is no longer used; GitHub Pages is retained as the disaster-recovery publication path. This separation is what makes the system auditable.
 
 ---
 
@@ -80,7 +80,7 @@ The article-generation pipeline exists to **turn Swedish public parliamentary ev
 | **Gate** | Enforce artifact presence, evidence quality, Mermaid coverage and Pass-2 improvement | `.github/prompts/05-analysis-gate.md` |
 | **Aggregation** | Convert the folder of analysis artifacts into canonical `article.md` | `scripts/aggregate-analysis.ts`, `scripts/render-lib/aggregator/` (barrel: `index.ts`, orchestrator: `aggregate.ts`) |
 | **Rendering** | Sanitize Markdown and build complete article HTML with SEO, language switcher and source footer | `scripts/render-articles.ts`, `scripts/render-lib/markdown.ts`, `article.ts`, `chrome.ts` |
-| **Publishing** | Build static assets and deploy with correct MIME types, cache headers and CloudFront invalidation | `package.json`, `vite.config.js`, `.github/workflows/deploy-s3.yml`, `scripts/deploy-s3.sh` |
+| **Publishing** | Build static assets and publish the static site through the GitHub Pages disaster-recovery path | `package.json`, `vite.config.js`, GitHub Pages |
 
 ### Business Value
 
@@ -134,7 +134,7 @@ flowchart TB
     H --> I["🌍 news-translate.md (separate track)<br/>translates executive-brief.md → executive-brief_&lt;lang&gt;.md"]
     H --> J["📦 Vite build<br/>prebuild aggregates/renders/indexes/rss/sitemap"]
     I --> J
-    J --> K["🚀 deploy-s3.yml<br/>S3 upload + CloudFront invalidation"]
+    J --> K["🚀 GitHub Pages<br/>disaster-recovery publication"]
 
     style A fill:#1565C0,color:#ffffff
     style C fill:#2E7D32,color:#ffffff
@@ -239,7 +239,7 @@ flowchart LR
     R --> T["Allowed tools<br/>MCP · bash · GitHub read"]
     T --> O["Structured outputs<br/>analysis artifacts + safe PR request"]
     O --> V["Gate + review surface<br/>analysis gate · PR diff · CI"]
-    V --> P["Published static site<br/>S3/CloudFront · GitHub Pages DR"]
+    V --> P["Published static site<br/>GitHub Pages DR fallback"]
 
     style I fill:#D32F2F,color:#ffffff
     style S fill:#1565C0,color:#ffffff
@@ -899,6 +899,9 @@ Generated article pages use a dedicated `rm-*` CSS namespace to avoid collisions
 | Source provenance footer | `.rm-article-sources`, `.rm-article-sources-list` |
 | Site footer | `.rm-site-footer`, `.rm-site-footer-inner`, `.rm-footer-*` |
 | Footer language row | `.rm-footer-langs`, `.rm-lang-code` |
+| Cloudflare Web Analytics | Shared renderer emits the canonical beacon in `<head>`; the prebuild injector covers all committed HTML, and the docs publication injector covers regenerated documentation pages. |
+
+The beacon loads from `https://static.cloudflareinsights.com/beacon.min.js` and sends analytics to `https://cloudflareinsights.com/cdn-cgi/rum`. The active site is served by GitHub Pages; the committed static-page CSP currently permits HTTPS scripts and connections. The `docs/` tree is also post-processed before its GitHub Pages publication. If a restrictive CSP is introduced, allow the beacon URL in `script-src` and the collector host in `connect-src`, following [Cloudflare's CSP guidance](https://developers.cloudflare.com/web-analytics/faq/). This is the site's only approved third-party analytics script and is documented as a trust boundary in [THREAT_MODEL.md](THREAT_MODEL.md).
 
 **Cross-family chrome harmonisation.** A dedicated CSS-only block at the end of [`styles.css`](styles.css) (search for `── Cross-family chrome harmonisation`, currently around lines 16536–16755) unifies the static `.site-header` / `.site-footer` family with the generated-article `.rm-site-header` / `.rm-site-footer` family without touching any HTML markup. It uses `:where()` / `:is()` selectors to target both class families with controlled specificity (no `!important`) and covers: sticky-header positioning, glass background + cyan border-bottom, 36×36 theme-toggle parity, pill language switcher, footer trust-badge layout, footer language pills, dark/light theme polish, ≥44×44 mobile touch targets, `:focus-visible` rings and a `prefers-reduced-motion: no-preference` guard for hover transitions. The block is regression-guarded by [`tests/chrome-harmonisation.test.js`](tests/chrome-harmonisation.test.js).
 
@@ -990,12 +993,12 @@ The rendering path is:
 1. Markdown contains ```` ```mermaid ```` fences.
 2. [`scripts/render-lib/markdown.ts`](scripts/render-lib/markdown.ts) rewrites them to `<pre class="mermaid">` before Markdown parsing.
 3. `rehype-sanitize` allows the `pre.mermaid` class.
-4. [`scripts/render-lib/chrome.ts`](scripts/render-lib/chrome.ts) emits an inline imperative bootstrap script that injects a `<script type="module" src="/js/lib/mermaid-init.mjs">` into `<head>` at runtime. The DOM-injection pattern is intentional: it bypasses Vite's HTML/script-tag transformer so the loader and the vendored mermaid runtime are **not** bundled, hashed and re-emitted under `/assets/`. (The previous static `<script type="module" src="…mermaid-init.mjs">` pattern caused production 404s like `/assets/mermaid.esm.min-XXXX.mjs` whenever the pinned `mermaid` devDependency was upgraded between deploys, because Vite would emit a chunk hash that didn't match the file actually deployed to S3.)
+4. [`scripts/render-lib/chrome.ts`](scripts/render-lib/chrome.ts) emits an inline imperative bootstrap script that injects a `<script type="module" src="/js/lib/mermaid-init.mjs">` into `<head>` at runtime. The DOM-injection pattern is intentional: it bypasses Vite's HTML/script-tag transformer so the loader and the vendored mermaid runtime are **not** bundled, hashed and re-emitted under `/assets/`. (The previous static `<script type="module" src="…mermaid-init.mjs">` pattern caused production 404s like `/assets/mermaid.esm.min-XXXX.mjs` whenever Vite emitted a hashed chunk that did not match the separately copied vendor file.)
 5. [`js/lib/mermaid-init.mjs`](js/lib/mermaid-init.mjs) dynamically imports Mermaid from the **same-origin vendored copy under `js/lib/mermaid/`** (resolved against its own `import.meta.url`), initializes a dark theme and renders all Mermaid blocks after page load.
 
 The same inline bootstrap also injects [`/js/back-to-top.js`](js/back-to-top.js) (module) and [`/js/theme-toggle.js`](js/theme-toggle.js) (classic, deferred) so the dark/light theme button in the rm-site-header stays functional without going through Vite's bundler. The matching anti-flash bootstrap (`html[data-theme]` set before first paint) is emitted as an inline `<script>` in `<head>` by [`renderChromeHead`](scripts/render-lib/chrome.ts).
 
-> **Single source of truth for runtime JS.** The chrome bootstrap injects scripts dynamically from `/js/*.js`. Per the HTML spec, dynamically-created `<script>` tags ignore the `defer` attribute, so the runtime modules **must self-bootstrap** without relying on `DOMContentLoaded`. Both [`js/theme-toggle.js`](js/theme-toggle.js) and [`js/back-to-top.js`](js/back-to-top.js) are written to that contract. The repo-canonical `js/` tree is therefore deployed verbatim by the [Copy JS libraries](.github/workflows/deploy-s3.yml) step (`cp -r js/* dist/js/` — force-overwrite, so `js/` wins over any stale duplicate that Vite may have copied from `public/js/`). **Never** commit a `public/js/<filename>.js` whose content diverges from `js/<filename>.js`; if you must keep the file under `public/` for Vite's auto-copy to dev (`vite preview`), keep it byte-identical with `js/`.
+> **Single source of truth for runtime JS.** The chrome bootstrap injects scripts dynamically from `/js/*.js`. Per the HTML spec, dynamically-created `<script>` tags ignore the `defer` attribute, so the runtime modules **must self-bootstrap** without relying on `DOMContentLoaded`. Both [`js/theme-toggle.js`](js/theme-toggle.js) and [`js/back-to-top.js`](js/back-to-top.js) are written to that contract. The repository's `js/` tree remains canonical; the retired S3 workflow copied it into `dist/js/`, while the GitHub Pages DR path serves first-party assets. **Never** commit a `public/js/<filename>.js` whose content diverges from `js/<filename>.js`; if you must keep the file under `public/` for Vite's auto-copy to dev (`vite preview`), keep it byte-identical with `js/`.
 
 > **Hero banner.** Every chromed page (article, news index, political-intelligence) inherits the banner slot from [`scripts/render-lib/chrome.ts`](scripts/render-lib/chrome.ts) — a `<div class="hero-banner">` block emitted right after `<header class="rm-site-header">` with a decorative image (depth-aware `prefix`, `alt=""`, `aria-hidden="true"`, `width=1536` / `height=1024` for CLS). The default image is `images/riksdagsmonitor-banner.webp`; section renderers can pass `heroBannerImage` for a more specific brand asset (the news index uses `images/riksdagsmonitornews-banner.webp`). Set `heroBanner: false` on `BuildChromeOpts` for chrome variants where a full-bleed banner conflicts with the page's own hero (e.g. dashboards).
 
@@ -1007,11 +1010,11 @@ The Mermaid distribution is vendored at build time:
 | **Pin** | [`package.json`](package.json) `devDependencies` | `mermaid` is pinned (currently `11.15.0`) — supply-chain audited like every other dependency, in the npm SBOM. |
 | **Copy** | [`scripts/copy-vendor-mermaid.ts`](scripts/copy-vendor-mermaid.ts) | Run as the first step of `prebuild` (and `predev`). Copies `node_modules/mermaid/dist/mermaid.esm.min.mjs` and its required `chunks/mermaid.esm.min/*.mjs` into `js/lib/mermaid/` (≈2.6 MB, 64 files). Sourcemaps, type declarations, mocks and other ESM variants are excluded. |
 | **Gitignore** | [`.gitignore`](.gitignore) | `js/lib/mermaid/` is intentionally ignored — the directory is reproducible from the pinned dependency, so we don't commit duplicates of `node_modules` content. |
-| **Bundle** | [`.github/workflows/deploy-s3.yml`](.github/workflows/deploy-s3.yml) | The "Copy JS libraries to build output" step merges the full `js/` tree (including `js/lib/mermaid/`) into `dist/js/` after the Vite build, alongside `chart.umd.4.4.1.js`, `d3.7.9.0.min.js`, etc. |
-| **Deploy** | [`scripts/deploy-s3.sh`](scripts/deploy-s3.sh) | `*.mjs` files are uploaded with `Content-Type: application/javascript` and `Cache-Control: public, max-age=31536000, immutable` — same long-cache treatment as every other vendored asset. |
-| **Guard** | [`tests/no-external-cdn.test.ts`](tests/no-external-cdn.test.ts) | Vitest test that fails CI if any runtime file under `js/` or any rendered article under `news/` references `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com`, `esm.sh`, `cdn.skypack.dev`, or `ajax.googleapis.com`. Riksdagsmonitor serves all JavaScript from its own S3/CloudFront origin — no external CDN allowed. |
+| **Legacy bundle** | [`.github/workflows/deploy-s3.yml`](.github/workflows/deploy-s3.yml) | The retired workflow copied the full `js/` tree (including `js/lib/mermaid/`) into `dist/js/` after Vite, alongside `chart.umd.4.4.1.js`, `d3.7.9.0.min.js`, etc. |
+| **Legacy deploy** | [`scripts/deploy-s3.sh`](scripts/deploy-s3.sh) | Retained for historical reference; this S3 upload script is not part of the current GitHub Pages DR path. |
+| **Guard** | [`tests/no-external-cdn.test.ts`](tests/no-external-cdn.test.ts) | Vitest test that fails CI if runtime application files or rendered articles reference unapproved CDNs such as `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com`, `esm.sh`, `cdn.skypack.dev`, or `ajax.googleapis.com`. The Cloudflare Web Analytics beacon is the sole approved third-party script; application libraries remain first-party. |
 
-CSP impact: scripts can be allowed with `script-src 'self'` only — no third-party host needs to be added to the policy. SRI hashes for every Mermaid `.mjs` chunk are produced by `vite-plugin-sri-gen` because the files now live under the build output.
+CSP impact: allow `https://static.cloudflareinsights.com/beacon.min.js` in `script-src` and `https://cloudflareinsights.com` in `connect-src` for the manually embedded beacon. The beacon is vendor-hosted and does not have a repository-pinned SRI hash; the dashboard libraries and Mermaid runtime remain self-hosted.
 
 The analysis gate requires color-coded Mermaid through `style` directives or Mermaid `themeVariables` / `%%{init}` blocks.
 
@@ -1124,7 +1127,9 @@ The renderer populates hreflang alternates for all languages even when the sibli
 
 ---
 
-## 🚀 Build and S3 Deployment
+## 🚀 Build and Deployment
+
+> **Legacy reference:** The S3 deployment workflow described in this section is no longer used. GitHub Pages is retained as the disaster-recovery publication path.
 
 ### Canonical S3 deployment workflow
 
@@ -1266,6 +1271,7 @@ Political opinions are sensitive under GDPR Article 9, but this platform uses pu
 | Public political data → AI context | Prompt hardening, source-integrity rules, evidence standard, no non-public/leaked data. |
 | AI analysis → article | Analysis gate, no stubs, Mermaid/evidence/Pass-2 checks, deterministic aggregation. |
 | Markdown → HTML | `rehype-sanitize`, no AI-written HTML scripts, controlled Mermaid handling. |
+| Browser → Cloudflare Web Analytics | One canonical provider beacon and site token; current GitHub Pages CSP permits its HTTPS endpoints, with exact host allowlisting required if CSP is tightened; no account or form data is passed by the application. |
 | Workflow → repository write | Safe outputs and one PR max; AI job has read-only permissions. |
 | Build runner → internet | `step-security/harden-runner` egress allowlist in deploy workflow. |
 | GitHub → AWS | OIDC federation, no long-lived AWS keys. |
