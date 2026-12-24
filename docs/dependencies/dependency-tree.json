@@ -1,5 +1,5 @@
 {
-  "version": "1.0.104",
+  "version": "1.0.105",
   "name": "riksdagsmonitor",
   "problems": [
     "invalid: @types/hast@3.0.5 /home/runner/work/riksdagsmonitor/riksdagsmonitor/node_modules/@types/hast"
