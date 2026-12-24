@@ -11,10 +11,12 @@
  *              uploads `.mjs` files with `Content-Type: application/javascript`
  *              and `Cache-Control: public, max-age=31536000, immutable`.
  *
- *              Generated files under `js/lib/mermaid/` are gitignored — they
- *              are reproducible from the pinned `mermaid` devDependency in
- *              `package.json` (Open_Source_Policy.md §3 / supply-chain rule:
- *              vendored copies must trace back to a pinned npm SBOM entry).
+ *              The generated bundle under `js/lib/mermaid/` is committed so
+ *              static hosting serves the same vendored runtime as the source
+ *              repository. It is reproducible from the pinned `mermaid`
+ *              devDependency in `package.json` (Open_Source_Policy.md §3 /
+ *              supply-chain rule: vendored copies must trace back to a pinned
+ *              npm SBOM entry).
  *
  *              ISMS rationale: removing the runtime dependency on
  *              `cdn.jsdelivr.net` shrinks the trust boundary documented in
@@ -33,7 +35,7 @@
  * @license Apache-2.0
  */
 
-import { existsSync, mkdirSync, readdirSync, statSync, copyFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync, statSync, copyFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -85,20 +87,18 @@ function copyTree(src: string, dst: string): number {
  * inflate the S3 footprint.
  */
 function copyMermaidRuntime(): number {
-  let count = 0;
-  if (!existsSync(TARGET)) mkdirSync(TARGET, { recursive: true });
-  copyFileSync(join(SOURCE, 'mermaid.esm.min.mjs'), join(TARGET, 'mermaid.esm.min.mjs'));
-  count += 1;
-  const chunksSrc = join(SOURCE, 'chunks', 'mermaid.esm.min');
-  const chunksDst = join(TARGET, 'chunks', 'mermaid.esm.min');
-  if (existsSync(chunksSrc)) {
-    count += copyTree(chunksSrc, chunksDst);
-  } else {
+  const chunksSrc = join(SOURCE, 'chunks');
+  if (!existsSync(chunksSrc)) {
     console.error(
       `❌ copy-vendor-mermaid: missing chunks directory ${relative(REPO_ROOT, chunksSrc)}.`,
     );
     process.exit(1);
   }
+
+  rmSync(TARGET, { recursive: true, force: true });
+  mkdirSync(TARGET, { recursive: true });
+  copyFileSync(join(SOURCE, 'mermaid.esm.min.mjs'), join(TARGET, 'mermaid.esm.min.mjs'));
+  const count = 1 + copyTree(chunksSrc, join(TARGET, 'chunks'));
   return count;
 }
 

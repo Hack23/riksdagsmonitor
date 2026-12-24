@@ -269,8 +269,7 @@ jobs:
       # Articles embed Mermaid diagrams via an inline bootstrap that
       # dynamic-imports `/js/lib/mermaid-init.mjs`, which in turn
       # dynamic-imports `/js/lib/mermaid/mermaid.esm.min.mjs`, which
-      # statically imports ~80 chunk files under
-      # `/js/lib/mermaid/chunks/mermaid.esm.min/`. If ANY chunk is
+      # imports runtime chunks from `/js/lib/mermaid/chunks/`. If ANY chunk is
       # missing on S3 the browser fails the whole module graph with
       # `Failed to fetch dynamically imported module: …mermaid.esm.min.mjs`
       # and every diagram on the page silently disappears.
@@ -282,7 +281,7 @@ jobs:
         run: |
           set -euo pipefail
           ENTRY="dist/js/lib/mermaid/mermaid.esm.min.mjs"
-          CHUNKS_DIR="dist/js/lib/mermaid/chunks/mermaid.esm.min"
+          CHUNKS_DIR="dist/js/lib/mermaid/chunks"
           if [ ! -f "$ENTRY" ]; then
             echo "❌ Missing Mermaid entry point: $ENTRY"
             echo "   Did scripts/copy-vendor-mermaid.ts run during prebuild?"
@@ -293,7 +292,7 @@ jobs:
             exit 1
           fi
           CHUNK_COUNT=$(find "$CHUNKS_DIR" -name '*.mjs' -type f | wc -l)
-          # Mermaid 11.x ships ~80 chunk files. Anything below 50 means
+          # Anything below 50 Mermaid chunks means
           # the vendor copy is incomplete (partial extraction, wrong
           # version, or a path mismatch in copy-vendor-mermaid.ts).
           MIN_CHUNKS=50
@@ -406,7 +405,7 @@ jobs:
       #    https://riksdagsmonitor.com/js/lib/mermaid/mermaid.esm.min.mjs`
       # is reported against the top-level URL, but the actual failure
       # is usually a NESTED chunk file under
-      # `/js/lib/mermaid/chunks/mermaid.esm.min/` returning 403 —
+      # `/js/lib/mermaid/chunks/` returning 403 —
       # browsers attribute the rejection to the parent module of the
       # dynamic-import promise.
       #
@@ -424,12 +423,13 @@ jobs:
           INIT_KEY="js/lib/mermaid-init.mjs"
           ENTRY_KEY="js/lib/mermaid/mermaid.esm.min.mjs"
           # Pick the first staged chunk as a representative probe.
-          FIRST_CHUNK_PATH=$(find dist/js/lib/mermaid/chunks/mermaid.esm.min -maxdepth 1 -name '*.mjs' -type f | sort | head -n 1)
+          FIRST_CHUNK_PATH=$(find dist/js/lib/mermaid/chunks -name '*.mjs' -type f | sort | head -n 1)
           if [ -z "$FIRST_CHUNK_PATH" ]; then
             echo "❌ No staged chunk found to probe — vendor copy missing?"
             exit 1
           fi
-          CHUNK_KEY="js/lib/mermaid/chunks/mermaid.esm.min/$(basename "$FIRST_CHUNK_PATH")"
+          CHUNK_RELATIVE_PATH="${FIRST_CHUNK_PATH#dist/js/lib/mermaid/}"
+          CHUNK_KEY="js/lib/mermaid/$CHUNK_RELATIVE_PATH"
 
           # CloudFront invalidation is async — retry with exponential backoff
           # (up to ~60s total) to allow propagation after the invalidation

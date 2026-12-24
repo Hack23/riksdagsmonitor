@@ -1007,9 +1007,9 @@ The Mermaid distribution is vendored at build time:
 
 | Step | Location | What it does |
 |---|---|---|
-| **Pin** | [`package.json`](package.json) `devDependencies` | `mermaid` is pinned (currently `11.15.0`) — supply-chain audited like every other dependency, in the npm SBOM. |
-| **Copy** | [`scripts/copy-vendor-mermaid.ts`](scripts/copy-vendor-mermaid.ts) | Run as the first step of `prebuild` (and `predev`). Copies `node_modules/mermaid/dist/mermaid.esm.min.mjs` and its required `chunks/mermaid.esm.min/*.mjs` into `js/lib/mermaid/` (≈2.6 MB, 64 files). Sourcemaps, type declarations, mocks and other ESM variants are excluded. |
-| **Gitignore** | [`.gitignore`](.gitignore) | `js/lib/mermaid/` is intentionally ignored — the directory is reproducible from the pinned dependency, so we don't commit duplicates of `node_modules` content. |
+| **Pin** | [`package.json`](package.json) `devDependencies` | `mermaid` is pinned to an exact version — supply-chain audited like every other dependency, in the npm SBOM. |
+| **Copy** | [`scripts/copy-vendor-mermaid.ts`](scripts/copy-vendor-mermaid.ts) | Run as the first step of `prebuild` (and `predev`). Copies `mermaid.esm.min.mjs` and the `.mjs` chunks from `node_modules/mermaid/dist/chunks/` into `js/lib/mermaid/`, preserving their import paths and removing stale files. Sourcemaps, type declarations and non-runtime files are excluded. |
+| **Checked-in bundle** | [`js/lib/mermaid/`](js/lib/mermaid/) | The reproducible bundle is committed so static hosting serves the same vendored runtime as the source repository. It is regenerated from the pinned dependency during `prebuild`. |
 | **Legacy bundle** | [`.github/workflows/deploy-s3.yml`](.github/workflows/deploy-s3.yml) | The retired workflow copied the full `js/` tree (including `js/lib/mermaid/`) into `dist/js/` after Vite, alongside `chart.umd.4.4.1.js`, `d3.7.9.0.min.js`, etc. |
 | **Legacy deploy** | [`scripts/deploy-s3.sh`](scripts/deploy-s3.sh) | Retained for historical reference; this S3 upload script is not part of the current GitHub Pages DR path. |
 | **Guard** | [`tests/no-external-cdn.test.ts`](tests/no-external-cdn.test.ts) | Vitest test that fails CI if runtime application files or rendered articles reference unapproved CDNs such as `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com`, `esm.sh`, `cdn.skypack.dev`, or `ajax.googleapis.com`. The Cloudflare Web Analytics beacon is the sole approved third-party script; application libraries remain first-party. |
