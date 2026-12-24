@@ -206,21 +206,20 @@ echo "✅ Catch-all sync complete (every remaining file, any extension, uploaded
 # ── Mermaid runtime: unconditional cp --recursive ────────────────────
 # The per-type `aws s3 sync --include '*.mjs' --size-only` block above
 # has been observed to silently skip the deeply-nested chunk files
-# under `dist/js/lib/mermaid/chunks/mermaid.esm.min/` even when those
+# under `dist/js/lib/mermaid/chunks/` even when those
 # keys are missing from the bucket (deploy run 26294355929: zero .mjs
-# uploads despite 82 chunks present in dist). The result is that every
+# uploads despite chunk files being present in dist). The result is that every
 # article page that embeds Mermaid diagrams fails to render with
 # `Failed to fetch dynamically imported module: …/mermaid.esm.min.mjs`
 # in the browser console — the entry module loads OK, but its internal
-# imports of `./chunks/mermaid.esm.min/chunk-*.mjs` 404, and the
+# imports of `./chunks/chunk-*.mjs` 404, and the
 # browser surfaces the failure against the top-level URL.
 #
 # `aws s3 cp --recursive` is unconditional (no size-vs-mtime compare —
 # always uploads), so it guarantees correctness regardless of why
 # `aws s3 sync` decided the chunks were "already in sync". The mermaid
-# runtime is small (~2.6 MB across ~82 chunks) and only changes when
-# the pinned `mermaid` devDependency is bumped in `package.json`, so
-# the extra always-upload cost is negligible compared to the cost of
+# The vendored module graph follows the pinned dependency and is uploaded
+# completely on deploy to prevent stale or missing chunks.
 # articles silently rendering without diagrams.
 #
 # Placed AFTER per-type sync (so the cache-control / content-type
@@ -243,13 +242,11 @@ if [ -d "$SRC/js/lib/mermaid" ]; then
   # for every chunk yet CloudFront subsequently returned 403 for every
   # chunk (S3 `<Code>AccessDenied</Code>` body — with OAC, missing keys
   # surface as 403 not 404). The asymmetric symptom (entry .mjs = 200,
-  # every `chunks/mermaid.esm.min/*.mjs` = 403) only makes sense if
+  # every `chunks/*.mjs` = 403) only makes sense if
   # those keys never actually landed in S3.
   #
-  # Re-verify durability with `aws s3api head-object` per key. This is
-  # ~80 cheap HEAD calls (well under 1s in total for the runner) and
-  # turns silent CDN-only failures into a HARD deploy failure with the
-  # exact list of missing keys + a one-shot retry attempt for each.
+  # Re-verify every uploaded module with `aws s3api head-object`.
+  # Missing keys are retried once; persistent gaps fail deployment.
   BUCKET_NAME="${BUCKET#s3://}"
   BUCKET_NAME="${BUCKET_NAME%%/*}"
   echo "🔍 Verifying every Mermaid .mjs key landed in s3://$BUCKET_NAME/…"
@@ -290,10 +287,10 @@ if [ -d "$SRC/js/lib/mermaid" ]; then
   # Ground-truth bucket listing for the chunks prefix — single source
   # of truth in deploy logs, regardless of upload exit codes.
   CHUNK_S3_COUNT=$(aws s3 ls \
-    "s3://$BUCKET_NAME/js/lib/mermaid/chunks/mermaid.esm.min/" \
+    "s3://$BUCKET_NAME/js/lib/mermaid/chunks/" \
     --recursive 2>/dev/null | grep -c '\.mjs$' || true)
   CHUNK_LOCAL_COUNT=$(find \
-    "$SRC/js/lib/mermaid/chunks/mermaid.esm.min" \
+    "$SRC/js/lib/mermaid/chunks" \
     -name '*.mjs' -type f 2>/dev/null | wc -l)
   echo "📊 Mermaid chunks in S3: $CHUNK_S3_COUNT (local: $CHUNK_LOCAL_COUNT)"
   if [ "$CHUNK_S3_COUNT" -lt "$CHUNK_LOCAL_COUNT" ]; then
