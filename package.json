@@ -239,7 +239,10 @@
     "js-yaml@^4.0.0": "4.3.3",
     "minimatch": "11.0.22",
     "parse5": "8.1.1",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "typedoc": {
+      "minimatch": "10.2.6"
+    }
   },
   "engines": {
     "node": ">=26"
