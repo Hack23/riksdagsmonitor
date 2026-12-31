@@ -6,17 +6,17 @@
 
 <p align="center">
   <strong>🔄 Technology Lifecycle Management for Static Intelligence Platform</strong><br>
-  <em>📦 Node.js 26 Active • ⏭️ Node.js 26 LTS Promotion October 2026 • ⚡ Future-Ready Architecture</em>
+  <em>📦 Node.js 26 Active LTS • 🔭 Node.js 27 Alpha Evaluation • ⚡ Future-Ready Architecture</em>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Owner-CEO-0A66C2?style=for-the-badge" alt="Owner"/>
-  <img src="https://img.shields.io/badge/Version-1.5-555?style=for-the-badge" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-1.6-555?style=for-the-badge" alt="Version"/>
   <img src="https://img.shields.io/badge/Effective-2026--05--28-success?style=for-the-badge" alt="Effective Date"/>
   <img src="https://img.shields.io/badge/Review-Annual-orange?style=for-the-badge" alt="Review Cycle"/>
 </p>
 
-**📋 Document Owner:** CEO | **📄 Version:** 1.5 | **📅 Last Updated:** 2026-05-28 (UTC)  
+**📋 Document Owner:** CEO | **📄 Version:** 1.6 | **📅 Last Updated:** 2026-12-31 (UTC)
 **🔄 Review Cycle:** Annual | **⏰ Next Review:** 2027-05-28  
 **🏢 Owner:** Hack23 AB (Org.nr 5595347807) | **🏷️ Classification:** Public
 
@@ -26,7 +26,7 @@
 
 **Riksdagsmonitor** is a static HTML5/CSS3 website deployed to AWS CloudFront + S3 (primary) and GitHub Pages (disaster recovery), built with **Vite**, tested with **Vitest** and **Cypress**, and powered by **Node.js 26**. The platform provides Swedish Parliament transparency through interactive **Chart.js** and **D3.js** visualisations across **14 languages**.
 
-> **⚡ Upgrade Note (July 2026):** The toolchain migration to TypeScript 7 has started. The project now runs the TypeScript 6 compatibility package (`typescript`) side-by-side with a TypeScript 7 RC toolchain (`typescript-7`) so the build can validate the next compiler without breaking existing workflows. Node.js 26 remains the current runtime and will be promoted to LTS in October 2026; a Node.js 27 nightly compatibility CI job (`continue-on-error: true`) tracks the next-generation release. See the [Node.js Migration Roadmap](#️-nodejs-migration-roadmap) for the full plan.
+> **⚡ Stack status (31 December 2026):** The package manifest pins TypeScript 6.0.3 as the primary compiler and includes TypeScript 7.1.2 as a parallel compiler package. Node.js 26 is now Active LTS; Node.js 27 is in its alpha phase under the release schedule described below. See the [Node.js Migration Roadmap](#️-nodejs-migration-roadmap) for the upgrade plan.
 
 This document defines the technology lifecycle management strategy — covering the current stack, Node.js release schedule evolution, dependency EOL timelines, and migration plans — to ensure stability, compatibility, and security throughout the project's operational life.
 
@@ -112,40 +112,42 @@ This allows early detection of breaking changes in Node.js alpha while keeping p
 
 | Category | Technology | Current Version | EOL Date | Replacement Path |
 |----------|-----------|----------------|----------|-----------------|
-| **Runtime** | [Node.js 26](https://nodejs.org/) | 26.x | **April 2029** (Maintenance end) | Node.js 27 LTS (2027) |
+| **Runtime** | [Node.js](https://nodejs.org/) | 26.x (`engines.node: >=26`) | **April 2029** (Maintenance end) | Node.js 27 LTS (2027) |
 | **Package Manager** | [npm](https://www.npmjs.com/) | Bundled with Node.js | Follows Node.js | Follows Node.js upgrades |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) | 6.0.3 | Active (quarterly releases) | Track latest stable |
-| **Build Tool** | [Vite](https://vite.dev/) | 8.0.14 | Active | Track latest major |
-| **Transpiler** | [tsx](https://tsx.is/) | 4.22.3 | Active | Track latest stable |
+| **Language** | [TypeScript](https://www.typescriptlang.org/) | 6.0.3 (`typescript`; primary) | Active | Track latest stable |
+| **Parallel compiler package** | [TypeScript](https://www.typescriptlang.org/) | 7.1.2 (`typescript-7`) | Active | Evaluate compatibility before promotion |
+| **Build Tool** | [Vite](https://vite.dev/) | 8.4.6 | Active | Track latest major |
+| **Transpiler** | [tsx](https://tsx.is/) | 4.23.18 | Active | Track latest stable |
 
 ### Testing Framework
 
 | Category | Technology | Current Version | EOL Date | Replacement Path |
 |----------|-----------|----------------|----------|-----------------|
-| **Unit Testing** | [Vitest](https://vitest.dev/) | 4.1.7 | Active (follows Vite) | Track with Vite major versions |
-| **E2E Testing** | [Cypress](https://www.cypress.io/) | 15.16.0 | Active | Track latest stable |
-| **Coverage** | [@vitest/coverage-v8](https://vitest.dev/) | 4.1.7 | Active | Track with Vitest |
-| **DOM Simulation** | [happy-dom](https://github.com/nicedayfor/happy-dom) | 20.9.0 | Active | Track latest stable |
+| **Unit Testing** | [Vitest](https://vitest.dev/) | 5.1.2 | Active (follows Vite) | Track with Vite major versions |
+| **E2E Testing** | [Cypress](https://www.cypress.io/) | 16.7.0 (optional dependency) | Active | Track latest stable |
+| **Coverage** | [@vitest/coverage-v8](https://vitest.dev/) | 5.1.2 | Active | Track with Vitest |
+| **DOM Simulation** | [happy-dom](https://github.com/nicedayfor/happy-dom) | 21.0.4 | Active | Track latest stable |
 
 ### Runtime Dependencies (Browser)
 
 | Category | Technology | Current Version | EOL Date | Replacement Path |
 |----------|-----------|----------------|----------|-----------------|
-| **Charting** | [Chart.js](https://www.chartjs.org/) | 4.5.1 | Active | Track latest stable |
+| **Charting** | [Chart.js](https://www.chartjs.org/) | 4.6.4 | Active | Track latest stable |
 | **Chart Annotations** | [chartjs-plugin-annotation](https://www.chartjs.org/chartjs-plugin-annotation/) | 3.1.0 | Active | Follows Chart.js |
-| **Data Visualisation** | [D3.js](https://d3js.org/) | 7.9.0 | Active | Track latest major |
-| **CSV Parsing** | [PapaParse](https://www.papaparse.com/) | 5.5.3 | Active | Track latest stable |
-| **JSON Validation** | [Ajv](https://ajv.js.org/) | 8.20.0 | Active | Track latest stable |
+| **Data Visualisation** | [D3.js](https://d3js.org/) | 7.9.2 | Active | Track latest major |
+| **CSV Parsing** | [PapaParse](https://www.papaparse.com/) | 5.7.2 | Active | Track latest stable |
+| **JSON Validation** | [Ajv](https://ajv.js.org/) | 8.21.0 | Active | Track latest stable |
 | **JSON Formats** | [ajv-formats](https://ajv.js.org/) | 3.0.1 | Active | Follows Ajv |
 
 ### Development & Quality Tools
 
 | Category | Technology | Current Version | EOL Date | Replacement Path |
 |----------|-----------|----------------|----------|-----------------|
-| **Linting** | [ESLint](https://eslint.org/) | 10.4.1 | Active | Track latest major |
+| **Linting** | [ESLint](https://eslint.org/) | 10.17.0 | Active | Track latest major |
+| **Type-aware linting** | [typescript-eslint](https://typescript-eslint.io/) | 8.79.0 | Active | Track TypeScript support |
 | **HTML Linting** | [HTMLHint](https://htmlhint.com/) | 1.9.2 | Active | Track latest stable |
-| **Dead Code** | [knip](https://knip.dev/) | 6.14.2 | Active | Track latest stable |
-| **API Docs** | [TypeDoc](https://typedoc.org/) | 0.28.19 | Active | Track latest stable |
+| **Dead Code** | [knip](https://knip.dev/) | 6.59.0 | Active | Track latest stable |
+| **API Docs** | [TypeDoc](https://typedoc.org/) | 0.28.20 | Active | Track latest stable |
 
 ---
 
@@ -153,11 +155,12 @@ This allows early detection of breaking changes in Node.js alpha while keeping p
 
 | TypeScript | Release Date | Status | Support Until |
 |-----------|-------------|--------|---------------|
-| **6.0.3** | Mar 2026 | ✅ **Active — in use** | Until 7.0 release (~12 months) |
+| **6.0.3** | Mar 2026 | ✅ **Primary compiler — in use** | Track upstream support |
+| **7.1.2** | 2026 | Parallel compiler package (`typescript-7`) | Evaluate compatibility before promotion |
 | 5.9.x | Feb 2026 | Previous stable | Limited — security patches only |
 | 5.8.x | Dec 2025 | End of life | ❌ No support |
 
-> **Note:** TypeScript 6.0 is a major release with breaking changes including deprecated `baseUrl` option (still functional, silenced via `ignoreDeprecations: "6.0"`), stricter module resolution in bundler mode, and removal of implicit `global` namespace. The project uses `@typescript-eslint 8.60.0` which supports `typescript >=4.8.4 <6.1.0`.
+> **Note:** TypeScript 6.0 is the primary compiler. The project uses `typescript-eslint` 8.79.0, whose locked parser peer range is `typescript >=4.8.4 <6.1.0`; TypeScript 6.0.3 is supported, while the parallel `typescript-7` 7.1.2 package remains evaluation-only until the parser toolchain supports it.
 
 ### TypeScript Upgrade Policy
 
@@ -170,9 +173,9 @@ This allows early detection of breaking changes in Node.js alpha while keeping p
 
 | Trigger | Action | Timeline |
 |---------|--------|----------|
-| New patch release (e.g., 6.0.3) | Update `package.json`, run full CI | Within 1 week |
+| New patch release (e.g., 6.0.4) | Update `package.json`, run full CI | Within 1 week |
 | New minor release (e.g., 6.1.0) | Verify `@typescript-eslint` compatibility first | Within 2 weeks |
-| New major release (e.g., 7.0.0) | Full compatibility assessment, dedicated PR | Within 1 month |
+| New major release (e.g., 8.0.0) | Full compatibility assessment, dedicated PR | Within 1 month |
 | `@typescript-eslint` drops support | Upgrade `@typescript-eslint` or pin TypeScript | Within 24 hours |
 
 ---
@@ -188,18 +191,18 @@ This allows early detection of breaking changes in Node.js alpha while keeping p
 | Node.js 24 → 25 Migration | March 2026 | ✅ **Completed** |
 | Node.js 25 → 26 Migration | May 2026 | ✅ **Completed** (this release) |
 
-### ✅ Current: Node.js 26 (Last Old-Model Release — LTS)
+### ✅ Current: Node.js 26 Active LTS (Last Old-Model Release)
 
-Node.js 26 is the **last release under the old two-per-year schedule**. It releases as "Current" in April 2026 and will be promoted to **LTS in October 2026** — no additional migration will be needed at that point, as the project will already be on Node.js 26.
+Node.js 26 is the **last release under the old two-per-year schedule**. It released as "Current" in April 2026 and was promoted to **Active LTS in October 2026**. Riksdagsmonitor already runs Node.js 26, so the promotion required no additional migration.
 
-> **Strategy**: Stay on Node.js 26 from Current through LTS in-place — no additional upgrade step required at October 2026 LTS promotion.
+> **Strategy**: Stay on Node.js 26 through its Active LTS period while evaluating Node.js 27 compatibility ahead of the planned migration.
 
 | Milestone | Date | Status |
 |-----------|------|--------|
 | Node.js 26 Current Release | **April 2026** | ✅ **Available** |
 | Riksdagsmonitor upgrade to 26 | **May 2026** | ✅ **Completed** (this release) |
-| Node.js 26 LTS Promotion | October 2026 | ⏳ No migration needed — will transition in-place |
-| Node.js 26 Active LTS End | **October 2027** | Begin evaluating Node.js 27 |
+| Node.js 26 LTS Promotion | October 2026 | ✅ **Completed** — no migration required |
+| Node.js 26 Active LTS End | **October 2027** | Continue evaluating Node.js 27 |
 | Node.js 26 Maintenance End | **April 2029** | Must be off Node.js 26 |
 
 **Completed upgrade checklist (for Node.js 26):**
@@ -211,15 +214,15 @@ Node.js 26 is the **last release under the old two-per-year schedule**. It relea
 - [x] Update `.nvmrc` from `25` to `26`
 - [x] Update skills documentation (`./github/skills/**SKILL.md`) code examples
 - [x] Update documentation (End-of-Life-Strategy.md, WORKFLOWS.md, FUTURE_WORKFLOWS.md, README.md, TESTING.md)
-- [x] Add Node.js 27 nightly CI compatibility job (`continue-on-error: true`)
+- [ ] Add a Node.js 27 alpha compatibility CI job before the planned Current release
 
-### Future: Node.js 27 LTS (New Schedule)
+### In Progress: Node.js 27 Alpha (New Schedule)
 
-Node.js 27 is the **first release under the new one-per-year schedule** where every release becomes LTS.
+Node.js 27 is the **first release under the new one-per-year schedule** where every release becomes LTS. Its alpha phase began in October 2026; evaluate compatibility before the planned Current release.
 
 | Milestone | Date | Action |
 |-----------|------|--------|
-| Node.js 27 Alpha Phase | October 2026 – March 2027 | **Add alpha to CI matrix** |
+| Node.js 27 Alpha Phase | October 2026 – March 2027 | **In progress** — evaluate compatibility |
 | Node.js 27 Current Release | April 2027 | Evaluate compatibility |
 | Node.js 27 LTS Promotion | October 2027 | Plan migration from Node.js 26 |
 | Migration Window | Oct 2027 – Mar 2028 | Upgrade riksdagsmonitor to Node.js 27 |
@@ -322,7 +325,7 @@ Riksdagsmonitor outputs **static HTML5, CSS3, and ES2020+ JavaScript**. Browser 
 | Risk | Likelihood | Impact | Mitigation |
 |------|-----------|--------|------------|
 | Node.js 26 reaches EOL before Node.js 27 upgrade | **Very Low** | Medium | Node.js 27 upgrade planned when it reaches Current (Oct 2027); automated process ready |
-| Node.js 26 breaking changes | Low | Medium | Test on Node.js 26 RC in CI matrix before it releases |
+| Node.js 26 breaking changes | Low | Medium | Keep blocking CI on Node.js 26 and monitor upstream security and compatibility updates |
 | Vite major breaking changes | Medium | Medium | Pin to major version, test upgrades in branch |
 | Chart.js/D3.js API deprecation | Low | Medium | Abstraction layer isolates visualisation logic |
 | Cypress major breaking changes | Medium | Low | E2E tests are supplementary; can temporarily skip |
@@ -340,7 +343,7 @@ Riksdagsmonitor outputs **static HTML5, CSS3, and ES2020+ JavaScript**. Browser 
 | Node.js 26 → 27 (new schedule) | Low | 1–2 days | 🟢 Low |
 | Vite 8 → next major | Medium | 2–5 days | 🟡 Medium |
 | TypeScript 5 → 6 | Low | < 1 day | 🟢 Very Low (completed) |
-| TypeScript 6 → 7 | Low–Medium | 1–3 days | 🟢 Low |
+| TypeScript 6 → 7 primary compiler | Low–Medium | 1–3 days | 🟢 Low (7.1.2 parallel package available) |
 | Chart.js 4 → 5 | Medium | 3–5 days | 🟡 Medium |
 | D3.js 7 → 8 | Medium | 3–7 days | 🟡 Medium |
 
