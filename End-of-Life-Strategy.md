@@ -114,8 +114,8 @@ This allows early detection of breaking changes in Node.js alpha while keeping p
 |----------|-----------|----------------|----------|-----------------|
 | **Runtime** | [Node.js](https://nodejs.org/) | 26.x (`engines.node: >=26`) | **April 2029** (Maintenance end) | Node.js 27 LTS (2027) |
 | **Package Manager** | [npm](https://www.npmjs.com/) | Bundled with Node.js | Follows Node.js | Follows Node.js upgrades |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) | 6.0.3 (`typescript`; primary) | Active | Track latest stable |
-| **Parallel compiler package** | [TypeScript](https://www.typescriptlang.org/) | 7.1.2 (`typescript-7`) | Active | Evaluate compatibility before promotion |
+| **Language** | [TypeScript](https://www.typescriptlang.org/) | 6.0.3 (`typescript`; official package and primary compiler) | Active | Track latest stable |
+| **Parallel compiler package** | [TypeScript](https://www.typescriptlang.org/) | 7.1.2 (`typescript-7`; npm alias) | Active | Evaluate compatibility before promotion |
 | **Build Tool** | [Vite](https://vite.dev/) | 8.4.6 | Active | Track latest major |
 | **Transpiler** | [tsx](https://tsx.is/) | 4.23.18 | Active | Track latest stable |
 
@@ -160,7 +160,7 @@ This allows early detection of breaking changes in Node.js alpha while keeping p
 | 5.9.x | Feb 2026 | Previous stable | Limited — security patches only |
 | 5.8.x | Dec 2025 | End of life | ❌ No support |
 
-> **Note:** TypeScript 6.0 is the primary compiler. The project uses `typescript-eslint` 8.79.0, whose locked parser peer range is `typescript >=4.8.4 <6.1.0`; TypeScript 6.0.3 is supported, while the parallel `typescript-7` 7.1.2 package remains evaluation-only until the parser toolchain supports it.
+> **Note:** TypeScript 6.0.3 is installed from the official `typescript` package and is the primary compiler. The project uses `typescript-eslint` 8.79.0, whose locked parser peer range is `typescript >=4.8.4 <6.1.0`; TypeScript 6.0.3 is supported, while the parallel `typescript-7` 7.1.2 npm alias remains evaluation-only until the parser toolchain supports it.
 
 ### TypeScript Upgrade Policy
 

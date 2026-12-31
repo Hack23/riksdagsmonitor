@@ -318,7 +318,7 @@ Riksdagsmonitor uses a **provider-tiered** data architecture, with each provider
 ### Stack
 
 - **Frontend** — Static HTML5 / CSS3 with TypeScript-built Chart.js / D3.js dashboards (no SPA framework, mobile-first, cyberpunk theme)
-- **Language** — TypeScript 6.0.3 (`typescript`, primary) with TypeScript 7.1.2 available as the parallel `typescript-7` package
+- **Language** — TypeScript 6.0.3 (`typescript`, official package) with TypeScript 7.1.2 available as the aliased `typescript-7` package
 - **Build** — Vite 8.4.6 (ES modules and code splitting)
 - **Visualisation** — Chart.js 4.6.4 + D3.js 7.9.2, hosted locally on CloudFront
 - **Testing** — Vitest 5.1.2 + Cypress 16.7.0 (optional E2E dependency)
