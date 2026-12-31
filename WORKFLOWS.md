@@ -151,13 +151,14 @@ graph LR
 | Component | Version | Purpose |
 | --- | --- | --- |
 | GitHub Actions Runner | `ubuntu-26.04` | CI/CD execution environment |
-| Node.js | 26 | Runtime (native TypeScript strip-types) |
+| Node.js | 26 (`>=26` package engine) | Runtime (native TypeScript strip-types) |
 | TypeScript | 6.0.3 | Type system |
-| Vite | 8.0.14 | Build toolchain (esbuild) |
-| Vitest | 4.1.7 | Unit testing (7,500+ tests) |
-| Cypress | 15.16.0 | E2E testing (optional dependency) |
-| TypeDoc | 0.28.18 | API documentation |
-| ESLint | 10.x | Linting (flat config) |
+| TypeScript (parallel package) | 7.1.2 | Compatibility evaluation (`typescript-7`) |
+| Vite | 8.4.6 | Build toolchain (esbuild) |
+| Vitest | 5.1.2 | Unit testing (7,500+ tests) |
+| Cypress | 16.7.0 | E2E testing (optional dependency) |
+| TypeDoc | 0.28.20 | API documentation |
+| ESLint | 10.17.0 | Linting (flat config) |
 
 ---
 

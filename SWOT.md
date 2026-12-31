@@ -184,7 +184,7 @@ quadrantChart
 - **Inherent Security:** No server-side code execution, no database vulnerabilities
 - **Global Performance:** CloudFront distribution with multi-region S3 replication
 - **99.998% Availability:** AWS SLA-backed infrastructure with automated failover
-- **Build System:** Vite 8.0.14 with ES modules, code splitting, tree-shaking
+- **Build System:** Vite 8.4.6 with ES modules, code splitting, tree-shaking
 - **Single-Source-of-Truth Articles:** `scripts/aggregate-analysis.ts` concatenates `analysis/daily/$DATE/$SUB/*.md` into a canonical `article.md`; `scripts/render-articles.ts` + `scripts/render-lib/` emits sanitised HTML via `unified → remark → rehype → rehype-sanitize`. No HTML scaffolding, no `AI_MUST_REPLACE` markers, every claim traceable back to a committed analysis file.
 
 **Evidence:**

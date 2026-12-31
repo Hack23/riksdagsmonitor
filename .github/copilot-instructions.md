@@ -3,8 +3,8 @@
 ## 📋 Repository Context
 
 **Project**: Riksdagsmonitor — Swedish Parliament (Riksdag) monitoring platform
-**Stack**: HTML5, CSS3, TypeScript 6.0.3, Vite 8.0.10, Vitest 4.1.5, Cypress 15.14.1
-**Runtime**: Node.js 26, ES2025 target, ESNext modules
+**Stack**: HTML5, CSS3, TypeScript 6.0.3 (official package; parallel TypeScript 7.1.2 npm alias), Vite 8.4.6, Vitest 5.1.2, Cypress 16.7.0
+**Runtime**: Node.js 26 (package engine requirement: >=26), ES2025 target, ESNext modules
 **Deploy**: GitHub Pages + AWS S3 dual deployment
 **Languages**: 14-language support (EN, SV, DA, NB, FI, DE, FR, ES, NL, AR, HE, JA, KO, ZH)
 **Security**: ISO 27001:2022, NIST CSF 2.0, CIS Controls v8.1 compliant
