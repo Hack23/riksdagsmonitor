@@ -194,7 +194,7 @@
     "hast-util-to-string": "3.0.1",
     "htmlhint": "1.9.2",
     "js-yaml": "5.6.2",
-    "json-schema-to-typescript": "16.0.0",
+    "json-schema-to-typescript": "18.3.0",
     "jszip": "3.10.2",
     "knip": "6.59.0",
     "mermaid": "13.0.0",
