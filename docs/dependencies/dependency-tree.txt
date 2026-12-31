@@ -1,4 +1,4 @@
-riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
+riksdagsmonitor@1.0.107 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 ├─┬ @eslint/js@10.0.1
 │ └── eslint@10.17.0 deduped
 ├─┬ @types/d3@7.4.3
@@ -406,7 +406,7 @@ riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├─┬ @eslint/config-array@0.23.7
 │ │ ├── @eslint/object-schema@3.0.5
 │ │ ├── debug@4.4.3 deduped
-│ │ └── minimatch@11.0.22 deduped
+│ │ └── minimatch@11.0.26 deduped
 │ ├─┬ @eslint/config-helpers@0.7.0
 │ │ └── @eslint/core@1.2.1 deduped
 │ ├─┬ @eslint/core@1.2.1
@@ -487,8 +487,8 @@ riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ └── is-extglob@2.1.1
 │ ├── jiti@2.7.0
 │ ├── json-stable-stringify-without-jsonify@1.0.1
-│ ├─┬ minimatch@11.0.22 overridden
-│ │ ├── @isaacs/nonrecursive-glob-match@1.1.10
+│ ├─┬ minimatch@11.0.26 overridden
+│ │ ├── @isaacs/nonrecursive-glob-match@1.1.14
 │ │ └─┬ brace-expansion@5.1.6 overridden
 │ │   └── balanced-match@4.0.4
 │ ├── natural-compare@1.4.0
@@ -531,12 +531,9 @@ riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── async@3.2.6
 │ ├── chalk@4.1.2 deduped
 │ ├── commander@11.1.0
-│ ├─┬ glob@14.0.9 overridden
-│ │ ├── minimatch@11.0.22 deduped
-│ │ ├── minipass@7.1.3
-│ │ └─┬ path-scurry@3.0.3
-│ │   ├── lru-cache@11.6.6
-│ │   └── minipass@7.1.3 deduped
+│ ├─┬ glob@15.0.14 overridden
+│ │ ├── minimatch@11.0.26 deduped
+│ │ └── path-scurry@4.1.8
 │ ├── is-glob@4.0.3 deduped
 │ ├─┬ node-sarif-builder@3.2.0
 │ │ ├── @types/sarif@2.1.7
@@ -794,7 +791,7 @@ riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ │   └─┬ p-limit@4.0.0
 │ │ │     └── yocto-queue@1.2.2
 │ │ └── unicorn-magic@0.3.0
-│ ├─┬ html-minifier-next@npm:html-minifier@5.6.1
+│ ├─┬ html-minifier-next@npm:html-minifier@5.6.4
 │ │ ├── @swc/core@1.15.33 deduped
 │ │ ├── acorn@8.19.2 deduped
 │ │ ├── commander@15.1.0
@@ -1319,7 +1316,7 @@ riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ ├── @typescript-eslint/visitor-keys@8.79.0 deduped
 │ │ ├── UNMET OPTIONAL DEPENDENCY @typescript/native@npm:typescript@>=7.1.2 <7.2.0
 │ │ ├── debug@4.4.3 deduped
-│ │ ├── minimatch@11.0.22 deduped
+│ │ ├── minimatch@11.0.26 deduped
 │ │ ├── semver@7.8.6 deduped
 │ │ ├── tinyglobby@0.2.17 deduped
 │ │ ├── ts-api-utils@2.5.1 deduped
