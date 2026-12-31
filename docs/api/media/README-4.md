@@ -327,6 +327,8 @@ Riksdagsmonitor uses a **provider-tiered** data architecture, with each provider
 - **Data Platform** — Citizen Intelligence Agency (CIA) Java/Spring Boot backend + 15 CIA subsystems
 - **Runtime** — Node.js 26.x (`package.json` engine requirement: `>=26`)
 
+Stack versions reflect the dependencies and runtime requirement in [`package.json`](package.json).
+
 ### Architecture documentation portfolio
 
 | Current State | Future State |

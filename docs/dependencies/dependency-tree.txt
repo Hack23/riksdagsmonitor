@@ -1,4 +1,4 @@
-riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
+riksdagsmonitor@1.0.106 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 ├─┬ @eslint/js@10.0.1
 │ └── eslint@10.17.0 deduped
 ├─┬ @types/d3@7.4.3
@@ -91,16 +91,16 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── tinyrainbow@3.2.0 deduped
 │ └── vitest@5.1.2 deduped
 ├─┬ ajv-formats@3.0.1
-│ └── ajv@8.20.0 deduped
-├─┬ ajv@8.20.0
-│ ├── fast-deep-equal@3.1.3
+│ └── ajv@8.21.0 deduped
+├─┬ ajv@8.21.0
+│ ├── fast-deep-equal@3.1.5
 │ ├── fast-uri@3.1.9
 │ ├── json-schema-traverse@1.0.0
 │ └── require-from-string@2.0.2
-├─┬ chart.js@4.6.3
+├─┬ chart.js@4.6.4
 │ └── @kurkle/color@0.6.6
 ├─┬ chartjs-plugin-annotation@3.1.0
-│ └── chart.js@4.6.3 deduped
+│ └── chart.js@4.6.4 deduped
 ├─┬ cypress@16.7.0
 │ ├─┬ @cypress/request@4.0.1
 │ │ ├── aws-sign2@0.7.0
@@ -221,7 +221,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │   └── has-flag@4.0.0 deduped
 │ ├─┬ chrome-remote-interface@0.33.3
 │ │ ├── commander@2.11.0
-│ │ └─┬ ws@7.5.15
+│ │ └─┬ ws@7.5.16
 │ │   ├── UNMET OPTIONAL DEPENDENCY bufferutil@^4.0.1
 │ │   └── UNMET OPTIONAL DEPENDENCY utf-8-validate@^5.0.2
 │ ├── ci-info@4.4.0
@@ -425,7 +425,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── @humanwhocodes/retry@0.4.3
 │ ├── @types/estree@1.0.8
 │ ├─┬ ajv@6.14.0
-│ │ ├── fast-deep-equal@3.1.3 deduped
+│ │ ├── fast-deep-equal@3.1.5 deduped
 │ │ ├── fast-json-stable-stringify@2.1.0
 │ │ ├── json-schema-traverse@0.4.1
 │ │ └─┬ uri-js@4.4.1
@@ -450,7 +450,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├─┬ esquery@1.7.0
 │ │ └── estraverse@5.3.0 deduped
 │ ├── esutils@2.0.3
-│ ├── fast-deep-equal@3.1.3 deduped
+│ ├── fast-deep-equal@3.1.5 deduped
 │ ├─┬ file-entry-cache@11.1.5
 │ │ └─┬ flat-cache@6.1.23
 │ │   ├─┬ cacheable@2.5.0
@@ -522,7 +522,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ └── @types/node@26.6.12 deduped
 │ ├── entities@7.0.1
 │ ├── whatwg-mimetype@3.0.0
-│ └─┬ ws@8.23.3
+│ └─┬ ws@8.23.4
 │   ├── UNMET OPTIONAL DEPENDENCY bufferutil@^4.0.1
 │   └── UNMET OPTIONAL DEPENDENCY utf-8-validate@>=5.0.2
 ├─┬ hast-util-to-string@3.0.1
@@ -546,20 +546,12 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │   └── universalify@2.0.1 deduped
 │ ├── strip-json-comments@3.1.1
 │ └── xml@1.0.1
-├─┬ js-yaml@5.6.1
+├─┬ js-yaml@5.6.2
 │ └── argparse@3.0.3
-├─┬ json-schema-to-typescript@16.0.0
-│ ├─┬ @apidevtools/json-schema-ref-parser@11.9.3
-│ │ ├── @jsdevtools/ono@7.1.3
-│ │ ├── @types/json-schema@7.0.15 deduped
-│ │ └─┬ js-yaml@4.3.3 overridden
-│ │   └── argparse@2.0.1 deduped
+├─┬ json-schema-to-typescript@18.3.0
 │ ├── @types/json-schema@7.0.15
-│ ├── @types/lodash@4.17.25
-│ ├── js-yaml@5.6.1 deduped
-│ ├── lodash@4.18.1 deduped
+│ ├── js-yaml@5.6.2 deduped
 │ ├── minimist@1.2.8 deduped
-│ ├── prettier@3.9.6
 │ └─┬ tinyglobby@0.2.17
 │   ├─┬ fdir@6.5.0
 │   │ └── picomatch@4.0.7 deduped
@@ -578,7 +570,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ │ └── safe-buffer@5.1.2
 │ │ └── util-deprecate@1.0.2
 │ └── setimmediate@1.0.5
-├─┬ knip@6.58.0
+├─┬ knip@6.59.0
 │ ├─┬ formatly@0.14.0
 │ │ ├─┬ fd-package-json@2.0.0
 │ │ │ └── walk-up-path@4.0.0
@@ -895,7 +887,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ └── @types/hast@3.0.5 deduped
 │ ├─┬ hast-util-is-element@3.0.0
 │ │ └── @types/hast@3.0.5 deduped
-│ ├── unified@11.0.5 deduped
+│ ├── unified@11.0.6 deduped
 │ └── unist-util-visit@5.2.0 deduped
 ├─┬ rehype-raw@7.0.0
 │ ├── @types/hast@3.0.5 deduped
@@ -966,7 +958,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ │ ├── character-entities-html4@2.1.0
 │ │ │ └── character-entities-legacy@3.0.0
 │ │ └── zwitch@2.0.4 deduped
-│ └── unified@11.0.5 deduped
+│ └── unified@11.0.6 deduped
 ├─┬ remark-gfm@4.0.1
 │ ├─┬ @types/mdast@4.0.4
 │ │ └── @types/unist@3.0.3 deduped
@@ -1099,8 +1091,8 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├─┬ remark-stringify@11.0.0
 │ │ ├── @types/mdast@4.0.4 deduped
 │ │ ├── mdast-util-to-markdown@2.1.2 deduped
-│ │ └── unified@11.0.5 deduped
-│ └── unified@11.0.5 deduped
+│ │ └── unified@11.0.6 deduped
+│ └── unified@11.0.6 deduped
 ├─┬ remark-parse@11.0.0
 │ ├── @types/mdast@4.0.4 deduped
 │ ├─┬ mdast-util-from-markdown@2.0.3
@@ -1148,7 +1140,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ └─┬ unist-util-stringify-position@4.0.0
 │ │   └── @types/unist@3.0.3 deduped
 │ ├── micromark-util-types@2.0.2
-│ └── unified@11.0.5 deduped
+│ └── unified@11.0.6 deduped
 ├─┬ remark-rehype@11.1.2
 │ ├── @types/hast@3.0.5 deduped
 │ ├── @types/mdast@4.0.4 deduped
@@ -1165,7 +1157,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ ├── unist-util-position@5.0.0 deduped
 │ │ ├── unist-util-visit@5.2.0 deduped
 │ │ └── vfile@6.0.3 deduped
-│ ├── unified@11.0.5 deduped
+│ ├── unified@11.0.6 deduped
 │ └── vfile@6.0.3 deduped
 ├─┬ sharp@0.35.6
 │ ├── @img/colour@1.1.0
@@ -1197,7 +1189,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── UNMET OPTIONAL DEPENDENCY @img/sharp-win32-x64@0.35.6
 │ ├── detect-libc@2.1.2
 │ └── semver@7.8.6
-├─┬ start-server-and-test@3.0.13
+├─┬ start-server-and-test@3.0.14
 │ ├── arg@5.0.2
 │ ├── check-more-types@2.24.0
 │ ├── debug@4.4.3 deduped
@@ -1228,7 +1220,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │   ├── lodash@4.18.1 deduped
 │   └─┬ rxjs@7.8.2
 │     └── tslib@2.8.1
-├─┬ tsx@4.23.16
+├─┬ tsx@4.23.18
 │ ├── esbuild@0.28.1 deduped
 │ └── UNMET OPTIONAL DEPENDENCY fsevents@~2.3.3
 ├─┬ typedoc-plugin-mdn-links@5.1.1
@@ -1281,68 +1273,70 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── UNMET OPTIONAL DEPENDENCY @typescript/typescript-sunos-x64@7.1.2
 │ ├── UNMET OPTIONAL DEPENDENCY @typescript/typescript-win32-arm64@7.1.2
 │ └── UNMET OPTIONAL DEPENDENCY @typescript/typescript-win32-x64@7.1.2
-├─┬ typescript-eslint@8.77.0
-│ ├─┬ @typescript-eslint/eslint-plugin@8.77.0
+├─┬ typescript-eslint@8.79.0
+│ ├─┬ @typescript-eslint/eslint-plugin@8.79.0
 │ │ ├── @eslint-community/regexpp@4.12.2 deduped
-│ │ ├── @typescript-eslint/parser@8.77.0 deduped
-│ │ ├─┬ @typescript-eslint/scope-manager@8.77.0
-│ │ │ ├── @typescript-eslint/types@8.77.0 deduped
-│ │ │ └── @typescript-eslint/visitor-keys@8.77.0 deduped
-│ │ ├─┬ @typescript-eslint/type-utils@8.77.0
-│ │ │ ├── @typescript-eslint/types@8.77.0 deduped
-│ │ │ ├── @typescript-eslint/typescript-estree@8.77.0 deduped
-│ │ │ ├── @typescript-eslint/utils@8.77.0 deduped
+│ │ ├── @typescript-eslint/parser@8.79.0 deduped
+│ │ ├─┬ @typescript-eslint/scope-manager@8.79.0
+│ │ │ ├── @typescript-eslint/types@8.79.0 deduped
+│ │ │ └── @typescript-eslint/visitor-keys@8.79.0 deduped
+│ │ ├─┬ @typescript-eslint/type-utils@8.79.0
+│ │ │ ├── @typescript-eslint/types@8.79.0 deduped
+│ │ │ ├── @typescript-eslint/typescript-estree@8.79.0 deduped
+│ │ │ ├── @typescript-eslint/utils@8.79.0 deduped
 │ │ │ ├── debug@4.4.3 deduped
 │ │ │ ├── eslint@10.17.0 deduped
-│ │ │ ├── ts-api-utils@2.5.0 deduped
+│ │ │ ├── ts-api-utils@2.5.1 deduped
 │ │ │ └── typescript@6.0.3 deduped
-│ │ ├── @typescript-eslint/utils@8.77.0 deduped
-│ │ ├─┬ @typescript-eslint/visitor-keys@8.77.0
-│ │ │ ├── @typescript-eslint/types@8.77.0 deduped
+│ │ ├── @typescript-eslint/utils@8.79.0 deduped
+│ │ ├─┬ @typescript-eslint/visitor-keys@8.79.0
+│ │ │ ├── @typescript-eslint/types@8.79.0 deduped
 │ │ │ └── eslint-visitor-keys@5.0.1 deduped
+│ │ ├── UNMET OPTIONAL DEPENDENCY @typescript/native@npm:typescript@>=7.1.2 <7.2.0
 │ │ ├── eslint@10.17.0 deduped
 │ │ ├── ignore@7.0.18
 │ │ ├── natural-compare@1.4.0 deduped
-│ │ ├─┬ ts-api-utils@2.5.0
+│ │ ├─┬ ts-api-utils@2.5.1
 │ │ │ └── typescript@6.0.3 deduped
 │ │ └── typescript@6.0.3 deduped
-│ ├─┬ @typescript-eslint/parser@8.77.0
-│ │ ├── @typescript-eslint/scope-manager@8.77.0 deduped
-│ │ ├── @typescript-eslint/types@8.77.0
-│ │ ├── @typescript-eslint/typescript-estree@8.77.0 deduped
-│ │ ├── @typescript-eslint/visitor-keys@8.77.0 deduped
+│ ├─┬ @typescript-eslint/parser@8.79.0
+│ │ ├── @typescript-eslint/scope-manager@8.79.0 deduped
+│ │ ├── @typescript-eslint/types@8.79.0
+│ │ ├── @typescript-eslint/typescript-estree@8.79.0 deduped
+│ │ ├── @typescript-eslint/visitor-keys@8.79.0 deduped
 │ │ ├── debug@4.4.3 deduped
 │ │ ├── eslint@10.17.0 deduped
 │ │ └── typescript@6.0.3 deduped
-│ ├─┬ @typescript-eslint/typescript-estree@8.77.0
-│ │ ├─┬ @typescript-eslint/project-service@8.77.0
-│ │ │ ├── @typescript-eslint/tsconfig-utils@8.77.0 deduped
-│ │ │ ├── @typescript-eslint/types@8.77.0 deduped
+│ ├─┬ @typescript-eslint/typescript-estree@8.79.0
+│ │ ├─┬ @typescript-eslint/project-service@8.79.0
+│ │ │ ├── @typescript-eslint/tsconfig-utils@8.79.0 deduped
+│ │ │ ├── @typescript-eslint/types@8.79.0 deduped
 │ │ │ ├── debug@4.4.3 deduped
 │ │ │ └── typescript@6.0.3 deduped
-│ │ ├─┬ @typescript-eslint/tsconfig-utils@8.77.0
+│ │ ├─┬ @typescript-eslint/tsconfig-utils@8.79.0
 │ │ │ └── typescript@6.0.3 deduped
-│ │ ├── @typescript-eslint/types@8.77.0 deduped
-│ │ ├── @typescript-eslint/visitor-keys@8.77.0 deduped
-│ │ ├── UNMET OPTIONAL DEPENDENCY @typescript/native@npm:typescript@>=7.1.0-dev.20261009.1 || >=7.1.0-beta <7.1.0-dev
+│ │ ├── @typescript-eslint/types@8.79.0 deduped
+│ │ ├── @typescript-eslint/visitor-keys@8.79.0 deduped
+│ │ ├── UNMET OPTIONAL DEPENDENCY @typescript/native@npm:typescript@>=7.1.2 <7.2.0
 │ │ ├── debug@4.4.3 deduped
 │ │ ├── minimatch@11.0.22 deduped
 │ │ ├── semver@7.8.6 deduped
 │ │ ├── tinyglobby@0.2.17 deduped
-│ │ ├── ts-api-utils@2.5.0 deduped
-│ │ ├── UNMET OPTIONAL DEPENDENCY tsrs@>=7.1.0-beta.tsrs2
+│ │ ├── ts-api-utils@2.5.1 deduped
+│ │ ├── UNMET OPTIONAL DEPENDENCY tsrs@>=7.1.0 <7.2.0
 │ │ └── typescript@6.0.3 deduped
-│ ├─┬ @typescript-eslint/utils@8.77.0
+│ ├─┬ @typescript-eslint/utils@8.79.0
 │ │ ├── @eslint-community/eslint-utils@4.9.1 deduped
-│ │ ├── @typescript-eslint/scope-manager@8.77.0 deduped
-│ │ ├── @typescript-eslint/types@8.77.0 deduped
-│ │ ├── @typescript-eslint/typescript-estree@8.77.0 deduped
+│ │ ├── @typescript-eslint/scope-manager@8.79.0 deduped
+│ │ ├── @typescript-eslint/types@8.79.0 deduped
+│ │ ├── @typescript-eslint/typescript-estree@8.79.0 deduped
+│ │ ├── UNMET OPTIONAL DEPENDENCY @typescript/native@npm:typescript@>=7.1.2 <7.2.0
 │ │ ├── eslint@10.17.0 deduped
 │ │ └── typescript@6.0.3 deduped
 │ ├── eslint@10.17.0 deduped
 │ └── typescript@6.0.3 deduped
 ├── typescript@6.0.3
-├─┬ unified@11.0.5
+├─┬ unified@11.0.6
 │ ├── @types/unist@3.0.3 deduped
 │ ├── bail@2.0.2
 │ ├─┬ devlop@1.1.0
@@ -1358,7 +1352,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ └─┬ unist-util-visit-parents@6.1.0
 │   ├── @types/unist@3.0.3 deduped
 │   └── unist-util-is@6.0.1 deduped
-├─┬ vite@8.4.5
+├─┬ vite@8.4.6
 │ ├── @types/node@26.6.12 deduped
 │ ├── UNMET OPTIONAL DEPENDENCY @vitejs/devtools@^0.7.1 || ^0.8.0 || ^0.9.0
 │ ├── esbuild@0.28.1 deduped
@@ -1372,24 +1366,24 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ ├── nanoid@3.3.20
 │ │ ├── picocolors@1.1.1
 │ │ └── source-map-js@1.3.0 deduped
-│ ├─┬ rolldown@1.5.1
-│ │ ├── @oxc-project/types@0.163.0
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-android-arm-eabi@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-android-arm64@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-darwin-arm64@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-darwin-x64@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-freebsd-x64@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm-gnueabihf@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm64-gnu@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm64-musl@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-ppc64-gnu@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-s390x-gnu@1.5.1
-│ │ ├── @rolldown/binding-linux-x64-gnu@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-x64-musl@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-openharmony-arm64@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-wasm32-wasi@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-win32-arm64-msvc@1.5.1
-│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-win32-x64-msvc@1.5.1
+│ ├─┬ rolldown@1.6.0
+│ │ ├── @oxc-project/types@0.164.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-android-arm-eabi@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-android-arm64@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-darwin-arm64@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-darwin-x64@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-freebsd-x64@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm-gnueabihf@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm64-gnu@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-arm64-musl@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-ppc64-gnu@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-s390x-gnu@1.6.0
+│ │ ├── @rolldown/binding-linux-x64-gnu@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-linux-x64-musl@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-openharmony-arm64@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-wasm32-wasi@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-win32-arm64-msvc@1.6.0
+│ │ ├── UNMET OPTIONAL DEPENDENCY @rolldown/binding-win32-x64-msvc@1.6.0
 │ │ └── @rolldown/pluginutils@1.1.2
 │ ├── UNMET OPTIONAL DEPENDENCY sass-embedded@^1.70.0
 │ ├── UNMET OPTIONAL DEPENDENCY sass@^1.70.0
@@ -1397,7 +1391,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── UNMET OPTIONAL DEPENDENCY sugarss@^5.0.0
 │ ├── terser@5.51.4 deduped
 │ ├── tinyglobby@0.2.17 deduped
-│ ├── tsx@4.23.16 deduped
+│ ├── tsx@4.23.18 deduped
 │ └── yaml@2.9.1 deduped
 ├─┬ vitest@5.1.2
 │ ├── UNMET OPTIONAL DEPENDENCY @edge-runtime/vm@*
@@ -1417,7 +1411,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ │ ├── estree-walker@3.0.3 deduped
 │ │ ├── magic-string@1.5.0 deduped
 │ │ ├── UNMET OPTIONAL DEPENDENCY msw@^2.4.9 || ^3.0.0
-│ │ └── vite@8.4.5 deduped
+│ │ └── vite@8.4.6 deduped
 │ ├── @vitest/ui@5.1.2 deduped
 │ ├── chai@6.3.0
 │ ├── es-module-lexer@2.3.2
@@ -1432,7 +1426,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
 │ ├── tinybench@6.2.5
 │ ├── tinyexec@1.3.1
 │ ├── tinyglobby@0.2.17 deduped
-│ ├── vite@8.4.5 deduped
+│ ├── vite@8.4.6 deduped
 │ └── why-is-node-running@3.2.1
 └─┬ worldbank-mcp@1.0.1
   ├─┬ @modelcontextprotocol/sdk@1.32.1
@@ -1440,7 +1434,7 @@ riksdagsmonitor@1.0.105 /home/runner/work/riksdagsmonitor/riksdagsmonitor
   │ ├─┬ @hono/node-server@2.1.11
   │ │ └── hono@4.13.28 deduped
   │ ├── ajv-formats@3.0.1 deduped
-  │ ├── ajv@8.20.0 deduped
+  │ ├── ajv@8.21.0 deduped
   │ ├── content-type@1.0.5
   │ ├─┬ cors@2.8.6
   │ │ ├── object-assign@4.1.1
